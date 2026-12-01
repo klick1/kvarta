@@ -1,7 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 
-from sqlalchemy import textfrom 
+from sqlalchemy import text 
 from fastapi import HTTPException
 
 from fastapi import FastAPI, Request
@@ -71,7 +71,6 @@ app.include_router(leads.router)
 
 @app.get("/api/health")
 def health():
-    return 1 / 0 
     try:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
