@@ -1,6 +1,9 @@
 import logging
 from contextlib import asynccontextmanager
 
+from sqlalchemy import textfrom 
+from fastapi import HTTPException
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -68,4 +71,11 @@ app.include_router(leads.router)
 
 @app.get("/api/health")
 def health():
-    return {"ok": True}
+    return 1 / 0 
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+        return {"status": "ok", "database": "connected"}
+    except Exception as e:
+        logger.error(f"Health check failed: {e}")
+        raise HTTPException(status_code=503, detail="Database connection failed")
