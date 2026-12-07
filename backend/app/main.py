@@ -1,7 +1,7 @@
 import logging
 from contextlib import asynccontextmanager
 
-from sqlalchemy import textform 
+from sqlalchemy import text
 from fastapi import HTTPException
 
 from fastapi import FastAPI, Request
