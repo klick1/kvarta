@@ -1,5 +1,4 @@
 import pytest
-
 from app.validators import normalize_phone
 
 

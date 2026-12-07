@@ -47,7 +47,7 @@ async def renew_subscriptions() -> None:
             for s in due
         )
         await notify_telegram(text)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         logger.exception("renew_subscriptions failed: %s", e)
     finally:
         db.close()

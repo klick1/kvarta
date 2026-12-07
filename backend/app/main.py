@@ -1,13 +1,11 @@
 import logging
 from contextlib import asynccontextmanager
 
-from sqlalchemy import text
-from fastapi import HTTPException
-
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from sqlalchemy import text
 
 from .config import settings
 from .db import Base, engine
@@ -53,8 +51,7 @@ async def validation_handler(request: Request, exc: RequestValidationError):
     if errors:
         first = errors[0]
         raw = first.get("msg", "")
-        if raw.startswith("Value error, "):
-            raw = raw[len("Value error, "):]
+        raw = raw.removeprefix("Value error, ")
         loc = ".".join(str(x) for x in first.get("loc", []) if x != "body")
         if loc == "phone":
             msg = raw or "Проверьте номер телефона"

@@ -9,11 +9,11 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'i.pinimg.com', // <-- Пинтерест
+        hostname: 'i.pinimg.com', 
       },
       {
         protocol: 'https',
-        hostname: 'pinimg.com',   // <-- Основной CDN Пинтереста
+        hostname: 'pinimg.com', 
       },
     ],
   },
