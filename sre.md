@@ -1,8 +1,8 @@
-![alt text](image.png)
+![ci](image.png)
 
-ci не пропустил опечатку + создал ruff.toml чтобы он искал баги не опечатки 
+ci не пропустил опечатку + создал ruff.toml  
 
 
-![alt text](image-1.png)
+![результат](image-1.png)
 
 результат выше
